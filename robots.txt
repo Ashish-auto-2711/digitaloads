@@ -1,0 +1,42 @@
+# ==============================================================================
+# Digitaload (https://digitaload.in) - Production Robots.txt
+# Optimized for Google, Bing, Yahoo, Yandex, DuckDuckGo & AI Search Crawlers
+# ==============================================================================
+
+User-agent: *
+Allow: /
+Allow: /includes/
+Allow: /assets/
+Disallow: /admin/
+Disallow: /partner/
+Disallow: /client/
+Disallow: /config/
+Disallow: /database/
+Disallow: /vendor/
+Disallow: /*.json$
+Disallow: /*.sql$
+
+# AI Search Crawlers & Generative Engine Optimization (GEO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Sitemap Location
+Sitemap: https://digitaload.in/sitemap.xml

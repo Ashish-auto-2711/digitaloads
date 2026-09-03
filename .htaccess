@@ -1,0 +1,87 @@
+# ==============================================================================
+# Digitaload (https://digitaload.in) - Apache Server Configuration
+# Clean URLs, Security Headers, HTTPS Redirection, GZIP & 404 Error Routing
+# ==============================================================================
+
+# Enable Rewrite Engine
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Custom 404 Error Handler
+    ErrorDocument 404 /404.php
+
+    # 1. Enforce HTTPS (in production on Hostinger / Apache)
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP_HOST} ^(www\.)?digitaload\.in$ [NC]
+    RewriteRule ^(.*)$ https://digitaload.in/$1 [L,R=301]
+
+    # 2. Redirect WWW to Non-WWW (Canonical Domain)
+    RewriteCond %{HTTP_HOST} ^www\.digitaload\.in$ [NC]
+    RewriteRule ^(.*)$ https://digitaload.in/$1 [L,R=301]
+
+    # 3. Route Services & Plans to single unified plans.php
+    RewriteRule ^services/?$ plans.php [L,NC]
+    RewriteRule ^plans/?$ plans.php [L,NC]
+
+    # 4. Explicit Client Dashboard clean URLs (no .php extension)
+    RewriteRule ^client/?$ client/index.php [L,NC]
+    RewriteRule ^client/orders/?$ client/orders.php [L,NC]
+    RewriteRule ^client/messages/?$ client/messages.php [L,NC]
+    RewriteRule ^client/invoices/?$ client/invoices.php [L,NC]
+
+    # 5. Explicit Partner Dashboard clean URLs
+    RewriteRule ^partner/?$ partner/index.php [L,NC]
+    RewriteRule ^partner/add-client/?$ partner/add-client.php [L,NC]
+    RewriteRule ^partner/earnings/?$ partner/earnings.php [L,NC]
+    RewriteRule ^partner/leaderboard/?$ partner/leaderboard.php [L,NC]
+    RewriteRule ^partner/profile/?$ partner/profile.php [L,NC]
+    RewriteRule ^partner/clients/?$ partner/clients.php [L,NC]
+
+    # 6. Explicit Admin Dashboard clean URLs
+    RewriteRule ^admin/?$ admin/index.php [L,NC]
+    RewriteRule ^admin/users/?$ admin/users.php [L,NC]
+    RewriteRule ^admin/orders/?$ admin/orders.php [L,NC]
+    RewriteRule ^admin/partners/?$ admin/partners.php [L,NC]
+
+    # 7. Generic extensionless URL fallback for root-level pages
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^(.+?)/?$ $1.php [L]
+</IfModule>
+
+# ==============================================================================
+# GZIP & DEFLATE COMPRESSION (Google PageSpeed Optimization)
+# ==============================================================================
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/x-javascript application/json application/xml
+</IfModule>
+
+# ==============================================================================
+# BROWSER CACHING HEADERS (Far-Future Expiry for Static Assets)
+# ==============================================================================
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpg "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType text/javascript "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType application/pdf "access plus 1 month"
+    ExpiresDefault "access plus 2 days"
+</IfModule>
+
+# ==============================================================================
+# SECURITY HEADERS
+# ==============================================================================
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

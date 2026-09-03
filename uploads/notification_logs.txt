@@ -1,0 +1,9 @@
+2026-07-31 14:33:10 | WhatsApp to: 919876543210 | Message: 🔔 New Partner Registration: Janvi (Maharajganj) is awaiting approval.
+2026-08-01 16:19:48 | WhatsApp to: 919695144087 | Message: 🔔 Alert: New Contact Inquiry: Ashish kumar (ak0006395@gmail.com) - Website
+2026-08-01 16:34:26 | WhatsApp to: 919695144087 | Message: 🔔 Alert: New Contact Inquiry: Jane Doe (jane.doe@example.com) - Website
+2026-08-01 16:48:26 | WhatsApp to: 919695144087 | Message: 🔔 Alert: New Contact Inquiry: John Doe (john@example.com) - Website
+2026-08-02 06:31:08 | WhatsApp to: 919695144087 | Message: 🔔 Alert: New Partner Application: tester (ak0006395@gmail.com) - maharajganj, utter pradesh
+2026-08-02 06:45:31 | WhatsApp to: 919695144087 | Message: 🔔 Alert: 🔐 Admin Login OTP Verification Code: 951099
+2026-08-02 06:55:26 | WhatsApp to: 919695144087 | Message: 🔔 Alert: 🔐 Admin Login OTP Verification Code for ak0002711@gmail.com: 783431
+2026-08-02 07:25:46 | WhatsApp to: 919695144087 | Message: 🔔 Alert: 🔐 Admin Login OTP Verification Code for ak0002711@gmail.com: 723172
+2026-08-02 08:18:58 | WhatsApp to: 919695144087 | Message: 🔔 Alert: New Partner Application: tester02prvate (moviesites.reels@gmail.com) - maharajganj, utter pradesh

@@ -1,0 +1,14 @@
+# Digitaload - Secure Uploads Directory Configuration
+# Disable PHP execution in uploads directory
+php_flag engine off
+
+<FilesMatch "\.(php|php3|php4|php5|php7|php8|phtml|phar|pl|py|cgi|asp|js)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Allow public access to images, PDFs, ZIP archives, and media assets
+<FilesMatch "\.(png|jpg|jpeg|gif|webp|svg|pdf|zip|rar|doc|docx)$">
+    Order allow,deny
+    Allow from all
+</FilesMatch>
