@@ -6,3 +6,5 @@ vendor/
 .DS_Store
 *.log
 config/*_data.json
+
+uploads/
